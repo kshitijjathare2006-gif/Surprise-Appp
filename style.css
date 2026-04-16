@@ -1,0 +1,75 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%; animation: gradientBG 10s ease infinite;
+    height: 100vh; width: 100vw; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+}
+
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* Splash Screen & Particles */
+#splashScreen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #ff6b81; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.splash-logo { font-size: 5rem; animation: pulse 1.5s infinite; }
+.splash-text { color: white; margin-top: 15px; font-weight: 500; font-size: 1.2rem; letter-spacing: 2px;}
+@keyframes pulse { 0% { transform: scale(0.9); } 50% { transform: scale(1.1); } 100% { transform: scale(0.9); } }
+.fade-out { opacity: 0; transform: scale(1.1); pointer-events: none; }
+.particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.particle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); box-shadow: 0 0 20px rgba(255,255,255,0.8); animation: floatUp 15s infinite linear; bottom: -100px; }
+.particle:nth-child(1) { left: 20%; width: 50px; height: 50px; animation-duration: 12s; }
+.particle:nth-child(2) { left: 60%; width: 70px; height: 70px; animation-duration: 16s; animation-delay: 2s; }
+.particle:nth-child(3) { left: 80%; width: 40px; height: 40px; animation-duration: 14s; animation-delay: 4s; }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+
+/* Magic Bouquet Button */
+#magicBouquet { position: absolute; bottom: 30px; right: 30px; font-size: 2.5rem; background: rgba(255, 255, 255, 0.7); border-radius: 50%; padding: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); cursor: pointer; z-index: 999; transition: transform 0.2s; }
+#magicBouquet:active { transform: scale(0.8); }
+
+/* Screens & Containers */
+.screen { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.6s ease, transform 0.6s ease; z-index: 10; padding: 20px; }
+.hidden-screen { opacity: 0; transform: scale(0.95); pointer-events: none; z-index: -1; }
+.active { opacity: 1; transform: scale(1); }
+
+.glass-box { background: rgba(255,255,255,0.85); padding: 25px 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px; max-width: 90%; text-align: center; }
+.cinematic-box { background: rgba(0, 0, 0, 0.7); color: white; border: 2px solid #ffd700; }
+.cinematic-box h2 { color: #ffd700; font-family: 'Georgia', serif; font-style: italic; line-height: 1.5; font-size: 1.8rem; }
+
+/* Typography */
+h1 { font-size: 4rem; font-weight: 900; background: -webkit-linear-gradient(45deg, #ff0844 0%, #ffb199 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 2px 2px 10px rgba(255,255,255,0.5); margin-bottom: 30px; opacity: 0; transform: scale(0.5); transition: all 1s ease-out; }
+h1.show { opacity: 1; transform: scale(1); }
+h2 { font-size: 2rem; color: #ff4757; margin: 0; }
+.typewriter-cursor { border-right: 3px solid #ff4757; margin-left: 5px; animation: blink 0.7s infinite; }
+.cinematic-box .typewriter-cursor { border-color: #ffd700; }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Quiz Elements & Popup */
+.custom-input { width: 100%; padding: 15px; margin-top: 20px; border-radius: 10px; border: 2px solid #ffb199; font-size: 1.2rem; text-align: center; outline: none; transition: 0.3s; }
+.custom-input:disabled { background: #eee; border-color: #ccc; color: #888; }
+
+.quiz-popup { background: white; padding: 15px 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 20px; display: flex; align-items: center; gap: 15px; max-width: 90%; transform: scale(0.5); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.quiz-popup.show-popup { transform: scale(1); opacity: 1; }
+.hidden-popup { display: none; }
+#popupEmoji { font-size: 2.5rem; }
+#popupMessage { font-weight: 700; color: #333; font-size: 1.1rem; text-align: left; }
+
+.teaser-blur { width: 100%; max-width: 250px; border-radius: 15px; margin-top: 15px; filter: blur(10px); transition: filter 2s; border: 4px solid white; }
+
+#chargingHeart { font-size: 5rem; cursor: pointer; user-select: none; transition: transform 0.1s; margin: 20px 0; display: inline-block; }
+.progress-bar-container { width: 100%; height: 20px; background: #e0e0e0; border-radius: 10px; overflow: hidden; margin-top: 15px; }
+#progressBar { height: 100%; width: 0%; background: #ff4757; transition: width 0.3s ease-out; }
+
+/* Android Ripple Buttons */
+.btn { position: relative; overflow: hidden; padding: 16px 40px; font-size: 1.3rem; font-weight: bold; color: white; background: #ff6b81; border: none; border-radius: 50px; box-shadow: 0 8px 20px rgba(255,107,129,0.4); cursor: pointer; transition: transform 0.2s, opacity 0.5s; opacity: 0; transform: translateY(20px); margin: 5px; }
+.play-btn { background: #5f27cd; opacity: 1; transform: none; box-shadow: 0 8px 20px rgba(95,39,205,0.4); }
+.hidden-btn { display: none; }
+.btn.show { display: block; opacity: 1; transform: translateY(0); }
+.btn:active { transform: scale(0.95); }
+.ripple { position: absolute; border-radius: 50%; transform: scale(0); animation: ripple-anim 0.6s linear; background-color: rgba(255, 255, 255, 0.7); }
+@keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+/* Scratch Card */
+.scratch-container { position: relative; width: 85vw; max-width: 340px; height: 60vh; max-height: 480px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 6px solid white; }
+#surpriseImage { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; }
+#scratchCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; cursor: crosshair; }

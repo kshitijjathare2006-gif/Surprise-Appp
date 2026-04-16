@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ff9a9e">
+    <title>Ek Tohfa</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="splashScreen">
+        <div class="splash-logo">🎁</div>
+        <h3 class="splash-text">Loading Memories...</h3>
+    </div>
+
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <div id="magicBouquet" onclick="triggerMagicBouquet()">💐</div>
+
+    <audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <div id="screen1" class="screen hidden-screen">
+        <h1 class="hidden" id="hiText">Hi Payal</h1>
+        <button class="hidden btn ripple-btn" id="heyBtn" onclick="goToScreen(2, event)">heyy!! 😊</button>
+    </div>
+
+    <div id="screen2" class="screen hidden-screen">
+        <div class="glass-box">
+            <h2 id="audioText">Volume up karna thoda... 🔊</h2>
+            <button class="btn ripple-btn play-btn" onclick="playMainMusic(event)">Play Music ▶</button>
+        </div>
+        <button class="btn ripple-btn hidden-btn" id="audioNextBtn" onclick="goToScreen(3, event)">Suna? Next ➡️</button>
+    </div>
+
+    <div id="screen3" class="screen hidden-screen">
+        <div class="glass-box">
+            <h2>Pehchaana kaun? 🤔</h2>
+            <p style="margin-top: 10px; color: #555; font-weight: bold;">chalo agar pehchaan gye, toh meri birth date btao</p>
+            <input type="text" id="quizInput" placeholder="e.g. 1 January" class="custom-input">
+        </div>
+        
+        <div id="quizPopup" class="quiz-popup hidden-popup">
+            <span id="popupEmoji"></span>
+            <p id="popupMessage"></p>
+        </div>
+
+        <button class="btn ripple-btn show" id="submitQuizBtn" onclick="checkQuiz(event)">Submit 📝</button>
+        <button class="btn ripple-btn hidden-btn" id="quizNextBtn" onclick="goToScreen(4, event)">Next ➡️</button>
+    </div>
+
+    <div id="screen4" class="screen hidden-screen">
+        <div class="glass-box cinematic-box">
+            <h2 id="cinematicText"></h2> 
+        </div>
+        <button class="btn hidden-btn ripple-btn" id="cinemaNextBtn" onclick="goToScreen(5, event)">Aage Dekho ✨</button>
+    </div>
+
+    <div id="screen5" class="screen hidden-screen">
+        <div class="glass-box">
+            <h2>Almost there... 👀</h2>
+            <img src="teaser-image.jpg" class="teaser-blur" alt="Teaser">
+        </div>
+        <button class="btn ripple-btn show" onclick="goToScreen(6, event)">Show me the real one!</button>
+    </div>
+
+    <div id="screen6" class="screen hidden-screen">
+        <div class="glass-box">
+            <h2>Surprise needs energy! ⚡</h2>
+            <p>Tap the heart 10 times to unlock!</p>
+            <div id="chargingHeart" onclick="tapHeart(event)">💖</div>
+            <div class="progress-bar-container">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen7" class="screen hidden-screen">
+        <div class="scratch-container">
+            <img src="surprise-photo.jpg" id="surpriseImage" alt="Surprise Photo">
+            <canvas id="scratchCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
